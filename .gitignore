@@ -27,6 +27,8 @@ Thumbs.db
 /FlashDevelop/Bin/Debug/Exceptions.log
 /FlashDevelop/Bin/Debug/FlashDevelop.*
 /FlashDevelop/Bin/Debug/FlashDevelop64.*
+/FlashDevelop/Bin/Debug/HaxeDevelop.*
+/FlashDevelop/Bin/Debug/HaxeDevelop64.*
 /FlashDevelop/Bin/Debug/PluginCore.*
 /FlashDevelop/Properties/AssemblyInfo.cs
 /FlashDevelop/Scripting.*
@@ -37,3 +39,5 @@ Thumbs.db
 /packages/
 /PluginCore/Bin
 FlashDevelop/Bin/Debug/LitJSON.*
+FlashDevelop/Installer/Binary/FlashDevelop.*
+FlashDevelop/Installer/Binary/HaxeDevelop.*
