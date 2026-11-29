@@ -30,6 +30,8 @@ namespace ProjectManager.Building
             return project switch
             {
                 AS2Project as2Project => new AS2ProjectBuilder(as2Project, compilerPath),
+                AS3Project as3Project when File.Exists(Path.Combine(compilerPath, "royale-sdk-description.xml")) =>
+                    new RoyaleProjectBuilder(as3Project, compilerPath),
                 AS3Project as3Project when Directory.Exists(Path.Combine(compilerPath, "js")) =>
                     new FlexJSProjectBuilder(as3Project, compilerPath),
                 AS3Project as3Project => new AS3ProjectBuilder(as3Project, compilerPath, ipcName),
