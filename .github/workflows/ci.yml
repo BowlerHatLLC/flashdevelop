@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches:
+      - development
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: microsoft/setup-msbuild@v3
+      - uses: nsis-dev/setup-nsis@v1
+      - run: CI/build.cmd
+      - uses: actions/upload-artifact@v7
+        with:
+          name: FlashDevelop.exe
+          path: FlashDevelop/Installer/Binary/FlashDevelop.exe
+          archive: false
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: FlashDevelop.zip
+          path: FlashDevelop/Installer/Binary/FlashDevelop.zip
+          archive: false
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: HaxeDevelop.exe
+          path: FlashDevelop/Installer/Binary/HaxeDevelop.exe
+          archive: false
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: HaxeDevelop.zip
+          path: FlashDevelop/Installer/Binary/HaxeDevelop.zip
+          archive: false
+          if-no-files-found: error
